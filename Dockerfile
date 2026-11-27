@@ -3,6 +3,7 @@ FROM islasgeci/base:latest
 RUN apt update && apt full-upgrade --yes && apt install --yes \
 	curl \
 	fd-find \
+	npm \
 	pip \
 	ripgrep \
 	universal-ctags \
@@ -16,16 +17,6 @@ RUN apt remove neovim --yes
 RUN pip install --upgrade pip && pip install \
 	rope
 
-# Install Node
-ENV NODE_VERSION=22
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
-ENV NVM_DIR=/root/.nvm
-RUN . "$NVM_DIR/nvm.sh" && nvm install ${NODE_VERSION}
-RUN . "$NVM_DIR/nvm.sh" && nvm use v${NODE_VERSION}
-RUN . "$NVM_DIR/nvm.sh" && nvm alias default v${NODE_VERSION}
-ENV PATH="/root/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
-
-
 # Instala paquetes de R
 RUN Rscript -e "install.packages('languageserver', repos='http://cran.rstudio.com')"
 
@@ -34,6 +25,10 @@ RUN wget --directory-prefix="/root" https://github.com/neovim/neovim/releases/do
 	chmod u+x /root/nvim-linux-x86_64.appimage && \
 	cd /root && /root/nvim-linux-x86_64.appimage --appimage-extract && \
 	ln -s /root/squashfs-root/AppRun /usr/bin/nvim
+
+WORKDIR /tmp/pde
+COPY Makefile ./
+RUN make install_tree_sitter
 
 # Setup Neovim kickstart configuration
 RUN mkdir --parents /root/.config && \
