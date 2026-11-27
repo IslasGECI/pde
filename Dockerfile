@@ -26,7 +26,6 @@ RUN wget --directory-prefix="/root" https://github.com/neovim/neovim/releases/do
 	cd /root && /root/nvim-linux-x86_64.appimage --appimage-extract && \
 	ln -s /root/squashfs-root/AppRun /usr/bin/nvim
 
-WORKDIR /tmp/pde
 COPY Makefile ./
 RUN make install_tree_sitter
 
