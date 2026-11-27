@@ -20,8 +20,8 @@ test_docker_installed_versions:
 	apt-cache policy ripgrep | grep "Installed: 15"
 	apt-cache policy universal-ctags | grep "Installed: 6"
 	apt-cache policy wget | grep "Installed: 1"
-	\. "${HOME}/.nvm/nvm.sh" && node --version | grep "v22"
-	\. "${HOME}/.nvm/nvm.sh" && npm --version | grep "^10"
+	node --version | grep "v22"
+	npm --version | grep "^9"
 	nvim --version | grep "NVIM v0.12"
 	pip freeze | grep rope==1
 
